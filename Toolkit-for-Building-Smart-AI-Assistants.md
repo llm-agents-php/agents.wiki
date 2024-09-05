@@ -79,6 +79,68 @@ This is your main toolkit for creating smart AI agents. Think of it as the comma
 - Memory Management: Help your agents remember important stuff from conversations.
 - Decision Making: Let your agents figure out the best way to handle tasks.
 
+
+This diagram shows how different interceptors work together to process your request, interact with the AI model, and handle the response.
+
+```mermaid
+sequenceDiagram
+    participant CS as ChatService
+    participant AEP as AgentExecutorPipeline
+    participant GPI as GeneratePromptInterceptor
+    participant IMI as InjectModelInterceptor
+    participant ITI as InjectToolsInterceptor
+    participant IOI as InjectOptionsInterceptor
+    participant LLM as LLMInterface
+    participant IRIP as InjectResponseIntoPromptInterceptor
+    participant P as Prompt
+
+    CS->>AEP: execute(agent, prompt, context, options)
+    activate AEP
+
+    AEP->>GPI: execute(input, next)
+    activate GPI
+    GPI->>P: generate(agent, userPrompt, context)
+    P-->>GPI: generatedPrompt
+    GPI-->>AEP: updatedInput
+    deactivate GPI
+
+    AEP->>IMI: execute(input, next)
+    activate IMI
+    IMI->>P: injectModel(agent.getModel())
+    P-->>IMI: updatedPrompt
+    IMI-->>AEP: updatedInput
+    deactivate IMI
+
+    AEP->>ITI: execute(input, next)
+    activate ITI
+    ITI->>P: injectTools(agent.getTools())
+    P-->>ITI: updatedPrompt
+    ITI-->>AEP: updatedInput
+    deactivate ITI
+
+    AEP->>IOI: execute(input, next)
+    activate IOI
+    IOI->>P: injectOptions(agent.getConfiguration())
+    P-->>IOI: updatedPrompt
+    IOI-->>AEP: updatedInput
+    deactivate IOI
+
+    AEP->>LLM: generate(context, prompt, options)
+    activate LLM
+    LLM-->>AEP: LLMResponse
+    deactivate LLM
+
+    AEP->>IRIP: execute(input, next)
+    activate IRIP
+    IRIP->>P: injectResponse(LLMResponse)
+    P-->>IRIP: updatedPrompt
+    IRIP-->>AEP: updatedInput
+    deactivate IRIP
+
+    AEP-->>CS: executionResult
+    deactivate AEP
+```
+
 ### 2. [llm-agents/prompt-generator](https://github.com/llm-agents-php/prompt-generator)
 
 This package helps your agents form their thoughts and responses in a structured way.
