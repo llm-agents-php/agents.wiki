@@ -228,7 +228,7 @@ e) SolutionType
 - Purpose: Enum defining types of solutions
 - Interaction: Used by `Solution` to categorize different components, including tools
 
-5. Mermaid Class Diagram
+## Mermaid Class Diagram
 
 Here's a Mermaid class diagram illustrating the relationships between the main feature and related classes:
 
