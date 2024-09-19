@@ -212,7 +212,7 @@ $toolExecutor->registerLanguageExecutor(language: ToolLanguage::Python, executor
 $toolExecutor->registerLanguageExecutor(language: ToolLanguage::JavaScript, executor: new JavaScriptLanguageExecutor());
 ```
 
-4. Related Classes
+## Related Classes
 
 a) `ToolInterface`:
    - Purpose: Defines the contract for all tools
